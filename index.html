@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polamreddy Ajay Kumar | AI-Assisted Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #0b0f19;
+            color: #cbd5e1;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #111827 100%);
+            padding: 100px 20px 60px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+        }
+        .avatar-container {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 20px #38bdf8;
+            overflow: hidden;
+            background-color: #1e293b;
+        }
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        header h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        header p {
+            color: #38bdf8;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        section {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            margin-bottom: 35px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 6px solid #38bdf8;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        h2 {
+            color: #f8fafc;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .skill-card {
+            background-color: #0f172a;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+            background-color: #1e1b4b;
+            color: #ffffff;
+        }
+        .project-card, .edu-card {
+            background-color: #0f172a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            border-color: #38bdf8;
+        }
+        .project-title {
+            color: #38bdf8;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 15px;
+            margin-right: 8px;
+            font-weight: 500;
+        }
+        .highlight {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        .contact-info {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .links-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .github-btn {
+            background-color: #1e293b;
+            color: #ffffff;
+            border: 1px solid #475569;
+        }
+        .github-btn:hover {
+            background-color: #0f172a;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .linkedin-btn {
+            background-color: #0077b5;
+            color: #ffffff;
+            border: 1px solid #006699;
+        }
+        .linkedin-btn:hover {
+            background-color: #0088cc;
+            box-shadow: 0 0 20px rgba(0, 119, 181, 0.6);
+            transform: translateY(-2px);
+        }
+        ul {
+            list-style: none;
+        }
+        ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+        ul li::before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            background-color: #090d16;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="avatar-container">
+            <img src="profile.jpg" alt="Polamreddy Ajay Kumar">
+        </div>
+        <h1>POLAMREDDY AJAY KUMAR</h1>
+        <p>MCA Student | AI-Assisted Software Developer</p>
+        <div class="contact-info">
+            📍 Siddavaram, Rapur, Nellore Dist, AP | 📞 +91 9391692205 | ✉️ polamreddyajaykumar@gmail.com
+        </div>
+        
+        <div class="links-container">
+            <a href="https://github.com/AJAY-A4MP-REDDY" target="_blank" class="btn github-btn">📂 View GitHub Profile</a>
+            <a href="https://www.linkedin.com/in/ajay-a4mp-reddy" target="_blank" class="btn linkedin-btn">💼 Connect on LinkedIn</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section style="animation-delay: 0.1s;">
+            <h2>👤 Professional Summary</h2>
+            <p>I am an adaptable MCA student specializing in AI-assisted software development and prompt engineering. While my strength doesn't lie in memorizing traditional programming syntax, <strong>my core expertise is orchestrating and leveraging advanced AI models (Claude, ChatGPT, Gemini) to code, debug, and build production-ready applications with zero friction.</strong> I treat coding as a strategic logical playground, making me highly skilled in cross-language code migrations, interactive web applications, and rapid application prototyping.</p>
+        </section>
+
+        <section style="animation-delay: 0.2s;">
+            <h2>🛠️ AI & Dev Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">Advanced Prompt Engineering</div>
+                <div class="skill-card">Claude & ChatGPT APIs</div>
+                <div class="skill-card">Gemini API Integration</div>
+                <div class="skill-card">Cross-Language Migration</div>
+                <div class="skill-card">AI-Driven Problem Solving</div>
+                <div class="skill-card">Flask & Python</div>
+                <div class="skill-card">React.js & Tailwind CSS</div>
+                <div class="skill-card">Mobile-Based Development (Pydroid 3)</div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.3s;">
+            <h2>🚀 Projects Portfolio</h2>
+            
+            <div class="project-card">
+                <div class="project-title">AJAY-A4MP-REDDY (Agriculture 4 Marketplace & Products)</div>
+                <p>An all-in-one digital ecosystem for agriculture inspired by ride-hailing workflows. Built utilizing React.js, Tailwind CSS, and AI Automation. Features live location simulation for booking tractors/drones, instant interaction loading states, a global crop trading hub for farmers, and a unified account dashboard.</p>
+                <span class="badge">React.js</span> <span class="badge">Tailwind CSS</span> <span class="badge">AI Automation</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">AI-Driven Cross-Language Code Migration</div>
+                <p>Successfully executed technical sprints modernizing legacy scripts. Achieved <strong>100% logic consistency converting Python code into structured Java classes</strong> purely through advanced AI verification models and prompt logic validation.</p>
+                <span class="badge">Python</span> <span class="badge">Java</span> <span class="badge">Generative AI Tools</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">A1 Brother Dynamic Power BI Dashboard</div>
+                <p>A browser-based business intelligence dashboard designed for uploading CSV files and visualizing data with 10 interactive charts. <strong>Built entirely on a mobile device using Pydroid 3</strong>, demonstrating environment-independent, highly resourceful development.</p>
+                <span class="badge">Flask</span> <span class="badge">Plotly</span> <span class="badge">Python</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">Smart Multi-Language Weather Advisory</div>
+                <p>A rural community web application bridging meteorological data and local farmers. Converts real-time weather alerts into multiple regional languages using AI-powered translation workflows.</p>
+                <span class="badge">Python Flask</span> <span class="badge">AI Translation APIs</span>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.4s;">
+            <h2>🏆 Achievements & Awards</h2>
+            <ul>
+                <li><span class="highlight">1st Prize - Quizmania:</span> National Technical Symposium, Sigmoid 2k26, SV University (April 2026).</li>
+                <li><span class="highlight">1st Prize - Kings Game:</span> Awarded for exceptional strategic thinking and advanced problem-solving at Sigmoid 2k26, SV University (April 2026).</li>
+            </ul>
+        </section>
+
+        <section style="animation-delay: 0.5s;">
+            <h2>🎓 Education</h2>
+            <div class="edu-card">
+                <h3>Master of Computer Applications (MCA) - 1st Year</h3>
+                <p>Narayana Engineering College, Gudur (2025 - 2027)</p>
+            </div>
+            <div class="edu-card">
+                <h3>Bachelor of Arts (BA - Hist, Eco, Pol.Sci)</h3>
+                <p>Govt. Degree College, Rapur (2021 - 2024) | CGPA: 6.94</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Polamreddy Ajay Kumar. Designed with Tech, Style & AI Logic.</p>
+    </footer>
+
+</body>
+</html>
