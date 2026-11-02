@@ -1,309 +1,1038 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Polamreddy Ajay Kumar | AI-Assisted Developer Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: #0b0f19;
-            color: #cbd5e1;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        header {
-            background: linear-gradient(135deg, #1e1b4b 0%, #111827 100%);
-            padding: 100px 20px 60px 20px;
-            text-align: center;
-            position: relative;
-            border-bottom: 2px solid #38bdf8;
-            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
-        }
-        .avatar-container {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 20px auto;
-            border-radius: 50%;
-            border: 4px solid #38bdf8;
-            box-shadow: 0 0 20px #38bdf8;
-            overflow: hidden;
-            background-color: #1e293b;
-        }
-        .avatar-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        header h1 {
-            color: #ffffff;
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(255,255,255,0.2);
-        }
-        header p {
-            color: #38bdf8;
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 25px;
-        }
-        .container {
-            max-width: 950px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        section {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            padding: 35px;
-            margin-bottom: 35px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-left: 6px solid #38bdf8;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            animation: fadeInUp 0.8s ease forwards;
-        }
-        h2 {
-            color: #f8fafc;
-            margin-bottom: 25px;
-            font-size: 1.8rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 10px;
-        }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-        }
-        .skill-card {
-            background-color: #0f172a;
-            padding: 18px;
-            border-radius: 10px;
-            text-align: center;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            color: #38bdf8;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-            background-color: #1e1b4b;
-            color: #ffffff;
-        }
-        .project-card, .edu-card {
-            background-color: #0f172a;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            margin-bottom: 20px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .project-card:hover {
-            transform: scale(1.01);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-            border-color: #38bdf8;
-        }
-        .project-title {
-            color: #38bdf8;
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-            font-weight: bold;
-        }
-        .badge {
-            background: rgba(56, 189, 248, 0.1);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            display: inline-block;
-            margin-top: 15px;
-            margin-right: 8px;
-            font-weight: 500;
-        }
-        .highlight {
-            color: #f59e0b;
-            font-weight: bold;
-        }
-        .contact-info {
-            color: #94a3b8;
-            font-size: 1rem;
-            margin-bottom: 20px;
-        }
-        .links-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        .github-btn {
-            background-color: #1e293b;
-            color: #ffffff;
-            border: 1px solid #475569;
-        }
-        .github-btn:hover {
-            background-color: #0f172a;
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-            transform: translateY(-2px);
-        }
-        .linkedin-btn {
-            background-color: #0077b5;
-            color: #ffffff;
-            border: 1px solid #006699;
-        }
-        .linkedin-btn:hover {
-            background-color: #0088cc;
-            box-shadow: 0 0 20px rgba(0, 119, 181, 0.6);
-            transform: translateY(-2px);
-        }
-        ul {
-            list-style: none;
-        }
-        ul li {
-            position: relative;
-            padding-left: 25px;
-            margin-bottom: 15px;
-        }
-        ul li::before {
-            content: "⚡";
-            position: absolute;
-            left: 0;
-            top: 0;
-        }
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
-            font-size: 0.95rem;
-            color: #64748b;
-            border-top: 1px solid #1e293b;
-            background-color: #090d16;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4MP Music Player</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg-1: #090b18;
+      --bg-2: #1b1130;
+      --panel: rgba(15, 20, 38, 0.72);
+      --panel-strong: rgba(16, 22, 36, 0.95);
+      --text: #f8f9ff;
+      --muted: #d7dbf6;
+      --accent: #7c3aed;
+      --accent-2: #00d4ff;
+      --accent-3: #ff4d9d;
+      --soft: rgba(255,255,255,0.12);
+      --success: #30f2a2;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #140b2d, #13071d, #101727, #1d0f2a, #26113d, #102a3a);
+      background-size: 350% 350%;
+      animation: aurora 18s ease infinite;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      25% { background-position: 50% 20%; }
+      50% { background-position: 100% 50%; }
+      75% { background-position: 70% 100%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 0, 128, 0.18), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(0, 217, 255, 0.22), transparent 35%),
+                  radial-gradient(circle at center, rgba(255, 194, 51, 0.14), transparent 25%);
+      pointer-events: none;
+    }
+
+    .boot-screen {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at center, rgba(7, 11, 23, 0.72), rgba(4, 4, 10, 0.96));
+      z-index: 999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .boot-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .boot-box {
+      text-align: center;
+      padding: 36px 42px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 28px;
+      background: rgba(17, 18, 31, 0.7);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      min-width: min(88vw, 560px);
+    }
+
+    .boot-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff4db8, #ffd166, #5af0ff, #9f7aea, #ff7b72);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(128, 90, 213, 0.35);
+    }
+
+    .boot-sub {
+      margin-top: 12px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.74rem;
+    }
+
+    .loading-bar {
+      width: min(70vw, 330px);
+      height: 12px;
+      margin: 28px auto 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loading-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff4db8, #ffd166, #5af0ff, #ba8cff);
+      animation: load 2s ease-in-out infinite;
+    }
+
+    @keyframes load {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(120%); }
+      100% { transform: translateX(200%); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 28px 22px 40px;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    .app-shell.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .topbar {
+      max-width: 1220px;
+      margin: 0 auto 24px;
+      padding: 18px 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(12, 18, 31, 0.55);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-2), var(--accent));
+      box-shadow: 0 10px 25px rgba(124,58,237,0.5);
+      font-size: 1.2rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav button,
+    .action-btn,
+    .upload-btn,
+    .mini-btn,
+    .play-btn {
+      border: 0;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav button {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav button:hover,
+    .action-btn:hover,
+    .upload-btn:hover,
+    .mini-btn:hover,
+    .play-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.25);
+    }
+
+    .main-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-copy {
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto auto -10%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(101, 92, 255, 0.6), transparent 62%);
+      filter: blur(18px);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      background: rgba(123, 92, 255, 0.14);
+      border: 1px solid rgba(140, 127, 255, 0.4);
+      border-radius: 999px;
+      color: #d5d2ff;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, .title {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.06em;
+      font-weight: 900;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4vw, 4.3rem);
+      line-height: 1.04;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff, #8ef2ff, #ff9ed7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 16px 30px rgba(95, 149, 255, 0.2);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .action-btn,
+    .upload-btn,
+    .play-btn {
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .action-btn.primary,
+    .upload-btn {
+      background: linear-gradient(135deg, var(--accent-3), var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 18px 35px rgba(124,58,237,0.34);
+    }
+
+    .action-btn.secondary {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px,1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .stat-box {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.4rem;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .player-panel {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .album-art {
+      position: relative;
+      height: 260px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 77, 184, 0.9), rgba(95, 107, 255, 0.9), rgba(65, 234, 255, 0.8));
+      border: 1px solid rgba(255,255,255,0.15);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 30px rgba(255,255,255,0.08), 0 20px 40px rgba(0,0,0,0.32);
+      overflow: hidden;
+    }
+
+    .album-art::before {
+      content: "A4MP";
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: 0.22em;
+      font-weight: 900;
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 0 35px rgba(255,255,255,0.3);
+    }
+
+    .track-meta {
+      text-align: center;
+    }
+
+    .track-meta h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .track-meta p {
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .audio-controls {
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .progress {
+      width: 100%;
+      accent-color: #7c3aed;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .transport {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-btn,
+    .play-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      border-radius: 14px;
+      min-width: 50px;
+      height: 48px;
+      font-size: 1rem;
+    }
+
+    .play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d9d, #7c3aed, #00d4ff);
+      font-size: 1.2rem;
+      font-weight: 900;
+      box-shadow: 0 22px 40px rgba(124,58,237,0.35);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .library-panel,
+    .editor-panel {
+      padding: 22px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .panel-head h2 {
+      font-size: 1.2rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    #songCount {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .playlist {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      max-height: 420px;
+      overflow: auto;
+      padding-right: 6px;
+    }
+
+    .playlist li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .playlist li:hover {
+      border-color: rgba(119, 155, 255, 0.5);
+      transform: translateX(2px);
+    }
+
+    .playlist li.active {
+      background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(0,212,255,0.1));
+      border-color: rgba(124,58,237,0.5);
+    }
+
+    .track-index {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.8);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+    }
+
+    .track-info {
+      min-width: 0;
+    }
+
+    .track-info strong,
+    .track-info span {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-info strong {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .track-info span {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .playlist-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .playlist-actions button {
+      min-width: 44px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      padding: 20px 12px;
+      border: 1px dashed rgba(255,255,255,0.12);
+      border-radius: 18px;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+
+    .editor-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(9,12,20,0.68);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgba(124,58,237,0.8);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.16);
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .editor-actions button {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 0;
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .editor-actions .save {
+      background: linear-gradient(135deg, #30f2a2, #1bd7ff);
+      color: #08141c;
+    }
+
+    .editor-actions .delete {
+      background: linear-gradient(135deg, #ff6c7a, #ff4d9d);
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand {
+        letter-spacing: 0.06em;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .playlist li {
+        grid-template-columns: auto 1fr;
+      }
+
+      .playlist-actions {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-box">
+      <div class="boot-logo">A4MP</div>
+      <div class="boot-sub">Music Player System</div>
+      <div class="loading-bar"></div>
+    </div>
+  </div>
 
-    <header>
-        <div class="avatar-container">
-            <img src="profile.jpg" alt="Polamreddy Ajay Kumar">
-        </div>
-        <h1>POLAMREDDY AJAY KUMAR</h1>
-        <p>MCA Student | AI-Assisted Software Developer</p>
-        <div class="contact-info">
-            📍 Siddavaram, Rapur, Nellore Dist, AP | 📞 +91 9391692205 | ✉️ polamreddyajaykumar@gmail.com
-        </div>
-        
-        <div class="links-container">
-            <a href="https://github.com/AJAY-A4MP-REDDY" target="_blank" class="btn github-btn">📂 View GitHub Profile</a>
-            <a href="https://www.linkedin.com/in/ajay-a4mp-reddy" target="_blank" class="btn linkedin-btn">💼 Connect on LinkedIn</a>
-        </div>
+  <div class="app-shell hidden" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">♫</div>
+        <span>A4MP Music</span>
+      </div>
+      <nav class="nav">
+        <button type="button">Library</button>
+        <button type="button">Upload</button>
+        <button type="button">Edit</button>
+        <button type="button">Mix</button>
+      </nav>
     </header>
 
-    <div class="container">
+    <main class="main-container">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <div class="eyebrow">Secret Audio System</div>
+          <h1>A4MP <br />Music Player</h1>
+          <p>
+            Cinematic sound studio experience with rainbow energy, bold design, and secret access controls.
+            Upload songs, refine metadata, and launch your personal music universe in a bold neon interface.
+          </p>
+          <div class="actions">
+            <label class="upload-btn" for="songUpload">Upload Songs</label>
+            <button class="action-btn secondary" type="button" id="shuffleBtn">Shuffle</button>
+            <input id="songUpload" type="file" accept="audio/*" multiple hidden />
+          </div>
 
-        <section style="animation-delay: 0.1s;">
-            <h2>👤 Professional Summary</h2>
-            <p>I am an adaptable MCA student specializing in AI-assisted software development and prompt engineering. While my strength doesn't lie in memorizing traditional programming syntax, <strong>my core expertise is orchestrating and leveraging advanced AI models (Claude, ChatGPT, Gemini) to code, debug, and build production-ready applications with zero friction.</strong> I treat coding as a strategic logical playground, making me highly skilled in cross-language code migrations, interactive web applications, and rapid application prototyping.</p>
-        </section>
-
-        <section style="animation-delay: 0.2s;">
-            <h2>🛠️ AI & Dev Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">Advanced Prompt Engineering</div>
-                <div class="skill-card">Claude & ChatGPT APIs</div>
-                <div class="skill-card">Gemini API Integration</div>
-                <div class="skill-card">Cross-Language Migration</div>
-                <div class="skill-card">AI-Driven Problem Solving</div>
-                <div class="skill-card">Flask & Python</div>
-                <div class="skill-card">React.js & Tailwind CSS</div>
-                <div class="skill-card">Mobile-Based Development (Pydroid 3)</div>
+          <div class="stats">
+            <div class="stat-box">
+              <strong id="totalTracks">0</strong>
+              <span>Tracks</span>
             </div>
-        </section>
+            <div class="stat-box">
+              <strong id="currentMood">Chill</strong>
+              <span>Mood</span>
+            </div>
+            <div class="stat-box">
+              <strong id="playMode">Loop</strong>
+              <span>Mode</span>
+            </div>
+          </div>
+        </div>
 
-        <section style="animation-delay: 0.3s;">
-            <h2>🚀 Projects Portfolio</h2>
-            
-            <div class="project-card">
-                <div class="project-title">AJAY-A4MP-REDDY (Agriculture 4 Marketplace & Products)</div>
-                <p>An all-in-one digital ecosystem for agriculture inspired by ride-hailing workflows. Built utilizing React.js, Tailwind CSS, and AI Automation. Features live location simulation for booking tractors/drones, instant interaction loading states, a global crop trading hub for farmers, and a unified account dashboard.</p>
-                <span class="badge">React.js</span> <span class="badge">Tailwind CSS</span> <span class="badge">AI Automation</span>
+        <aside class="player-panel panel">
+          <div class="album-art" aria-label="Album art"></div>
+
+          <div class="track-meta">
+            <h3 id="trackTitle">No track loaded</h3>
+            <p id="trackArtist">Upload a song to begin</p>
+          </div>
+
+          <div class="audio-controls">
+            <div class="time-row">
+              <span id="currentTime">00:00</span>
+              <span id="totalTime">00:00</span>
+            </div>
+            <input id="seekBar" class="progress" type="range" min="0" max="100" value="0" aria-label="Seek bar" />
+            <div class="transport">
+              <button class="mini-btn" type="button" id="prevBtn">⏮</button>
+              <button class="play-btn" type="button" id="playPauseBtn">▶</button>
+              <button class="mini-btn" type="button" id="nextBtn">⏭</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-grid">
+        <div class="library-panel panel">
+          <div class="panel-head">
+            <h2>Playlist</h2>
+            <span id="songCount">0 songs</span>
+          </div>
+
+          <ul id="playlist" class="playlist"></ul>
+        </div>
+
+        <div class="editor-panel panel">
+          <div class="panel-head">
+            <h2>Song Editor</h2>
+          </div>
+
+          <form class="editor-form" id="songForm">
+            <div class="field">
+              <label for="titleInput">Track Title</label>
+              <input id="titleInput" type="text" value="" placeholder="Song title" />
             </div>
 
-            <div class="project-card">
-                <div class="project-title">AI-Driven Cross-Language Code Migration</div>
-                <p>Successfully executed technical sprints modernizing legacy scripts. Achieved <strong>100% logic consistency converting Python code into structured Java classes</strong> purely through advanced AI verification models and prompt logic validation.</p>
-                <span class="badge">Python</span> <span class="badge">Java</span> <span class="badge">Generative AI Tools</span>
+            <div class="field">
+              <label for="artistInput">Artist</label>
+              <input id="artistInput" type="text" value="" placeholder="Artist name" />
             </div>
 
-            <div class="project-card">
-                <div class="project-title">A1 Brother Dynamic Power BI Dashboard</div>
-                <p>A browser-based business intelligence dashboard designed for uploading CSV files and visualizing data with 10 interactive charts. <strong>Built entirely on a mobile device using Pydroid 3</strong>, demonstrating environment-independent, highly resourceful development.</p>
-                <span class="badge">Flask</span> <span class="badge">Plotly</span> <span class="badge">Python</span>
+            <div class="field">
+              <label for="moodInput">Mood</label>
+              <select id="moodInput">
+                <option value="Chill">Chill</option>
+                <option value="Energetic">Energetic</option>
+                <option value="Night Drive">Night Drive</option>
+                <option value="Mood Boost">Mood Boost</option>
+                <option value="Focus">Focus</option>
+              </select>
             </div>
 
-            <div class="project-card">
-                <div class="project-title">Smart Multi-Language Weather Advisory</div>
-                <p>A rural community web application bridging meteorological data and local farmers. Converts real-time weather alerts into multiple regional languages using AI-powered translation workflows.</p>
-                <span class="badge">Python Flask</span> <span class="badge">AI Translation APIs</span>
+            <div class="editor-actions">
+              <button class="save" type="submit">Save</button>
+              <button class="delete" type="button" id="deleteBtn">Delete</button>
             </div>
-        </section>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
 
-        <section style="animation-delay: 0.4s;">
-            <h2>🏆 Achievements & Awards</h2>
-            <ul>
-                <li><span class="highlight">1st Prize - Quizmania:</span> National Technical Symposium, Sigmoid 2k26, SV University (April 2026).</li>
-                <li><span class="highlight">1st Prize - Kings Game:</span> Awarded for exceptional strategic thinking and advanced problem-solving at Sigmoid 2k26, SV University (April 2026).</li>
-            </ul>
-        </section>
+  <audio id="audioPlayer"></audio>
 
-        <section style="animation-delay: 0.5s;">
-            <h2>🎓 Education</h2>
-            <div class="edu-card">
-                <h3>Master of Computer Applications (MCA) - 1st Year</h3>
-                <p>Narayana Engineering College, Gudur (2025 - 2027)</p>
-            </div>
-            <div class="edu-card">
-                <h3>Bachelor of Arts (BA - Hist, Eco, Pol.Sci)</h3>
-                <p>Govt. Degree College, Rapur (2021 - 2024) | CGPA: 6.94</p>
-            </div>
-        </section>
+  <script>
+    const bootScreen = document.getElementById('bootScreen');
+    const appShell = document.getElementById('appShell');
 
-    </div>
+    setTimeout(() => {
+      bootScreen.classList.add('hidden');
+      appShell.classList.remove('hidden');
+    }, 2000);
 
-    <footer>
-        <p>&copy; 2026 Polamreddy Ajay Kumar. Designed with Tech, Style & AI Logic.</p>
-    </footer>
+    const audio = document.getElementById('audioPlayer');
+    const playlistEl = document.getElementById('playlist');
+    const titleInput = document.getElementById('titleInput');
+    const artistInput = document.getElementById('artistInput');
+    const moodInput = document.getElementById('moodInput');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackArtist = document.getElementById('trackArtist');
+    const seekBar = document.getElementById('seekBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    const totalTracksEl = document.getElementById('totalTracks');
+    const songCountEl = document.getElementById('songCount');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const currentMoodEl = document.getElementById('currentMood');
+    const playModeEl = document.getElementById('playMode');
 
+    let songs = [];
+    let currentIndex = 0;
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '00:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateStats() {
+      totalTracksEl.textContent = songs.length;
+      songCountEl.textContent = `${songs.length} ${songs.length === 1 ? 'song' : 'songs'}`;
+      if (songs.length && songs[currentIndex]) {
+        currentMoodEl.textContent = songs[currentIndex].mood || 'Chill';
+      } else {
+        currentMoodEl.textContent = 'Chill';
+      }
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = '';
+      if (!songs.length) {
+        playlistEl.innerHTML = '<li class="empty-state">No songs uploaded yet.<br />Use the upload button to add tracks.</li>';
+        updateStats();
+        return;
+      }
+
+      songs.forEach((song, index) => {
+        const item = document.createElement('li');
+        if (index === currentIndex) item.classList.add('active');
+
+        item.innerHTML = `
+          <div class="track-index">${index + 1}</div>
+          <div class="track-info">
+            <strong>${song.title}</strong>
+            <span>${song.artist} • ${song.mood}</span>
+          </div>
+          <div class="playlist-actions">
+            <button type="button" data-action="play" data-index="${index}">▶</button>
+            <button type="button" data-action="edit" data-index="${index}">✎</button>
+          </div>
+        `;
+
+        item.addEventListener('click', (event) => {
+          const action = event.target.dataset.action;
+          const indexValue = Number(event.target.dataset.index);
+
+          if (action === 'play') {
+            currentIndex = indexValue;
+            loadTrack();
+            audio.play();
+          } else if (action === 'edit') {
+            currentIndex = indexValue;
+            fillEditor();
+          } else {
+            currentIndex = indexValue;
+            loadTrack();
+          }
+        });
+
+        playlistEl.appendChild(item);
+      });
+
+      updateStats();
+    }
+
+    function fillEditor() {
+      if (!songs.length) return;
+      const song = songs[currentIndex];
+      titleInput.value = song.title;
+      artistInput.value = song.artist;
+      moodInput.value = song.mood || 'Chill';
+    }
+
+    function loadTrack() {
+      if (!songs.length) {
+        trackTitle.textContent = 'No track loaded';
+        trackArtist.textContent = 'Upload a song to begin';
+        totalTimeEl.textContent = '00:00';
+        currentTimeEl.textContent = '00:00';
+        seekBar.value = 0;
+        playPauseBtn.textContent = '▶';
+        return;
+      }
+
+      const song = songs[currentIndex];
+      trackTitle.textContent = song.title;
+      trackArtist.textContent = song.artist;
+      currentMoodEl.textContent = song.mood || 'Chill';
+      audio.src = song.src;
+      audio.load();
+      seekBar.value = 0;
+      currentTimeEl.textContent = '00:00';
+      totalTimeEl.textContent = '00:00';
+      playPauseBtn.textContent = '▶';
+      fillEditor();
+      renderPlaylist();
+    }
+
+    document.getElementById('songUpload').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        songs.push({
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          artist: 'A4MP Artist',
+          mood: 'Chill',
+          src: URL.createObjectURL(file)
+        });
+      });
+
+      if (songs.length) {
+        currentIndex = songs.length - files.length;
+      }
+      renderPlaylist();
+      loadTrack();
+      e.target.value = '';
+    });
+
+    document.getElementById('playPauseBtn').addEventListener('click', () => {
+      if (!songs.length) return;
+      if (audio.paused) {
+        audio.play();
+        playPauseBtn.textContent = '❚❚';
+      } else {
+        audio.pause();
+        playPauseBtn.textContent = '▶';
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (!songs.length) return;
+      currentIndex = (currentIndex + 1) % songs.length;
+      loadTrack();
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (!songs.length) return;
+      currentIndex = (currentIndex - 1 + songs.length) % songs.length;
+      loadTrack();
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      if (!songs.length) return;
+      for (let i = songs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [songs[i], songs[j]] = [songs[j], songs[i]];
+      }
+      currentIndex = 0;
+      renderPlaylist();
+      loadTrack();
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+      playModeEl.textContent = 'Shuffle';
+    });
+
+    document.getElementById('songForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!songs.length) return;
+      const song = songs[currentIndex];
+      song.title = titleInput.value.trim() || song.title;
+      song.artist = artistInput.value.trim() || song.artist;
+      song.mood = moodInput.value;
+      renderPlaylist();
+      loadTrack();
+      playModeEl.textContent = 'Saved';
+      setTimeout(() => playModeEl.textContent = 'Loop', 900);
+    });
+
+    document.getElementById('deleteBtn').addEventListener('click', () => {
+      if (!songs.length) return;
+      songs.splice(currentIndex, 1);
+      if (currentIndex >= songs.length) currentIndex = 0;
+      renderPlaylist();
+      loadTrack();
+      if (songs.length) {
+        audio.play();
+        playPauseBtn.textContent = '❚❚';
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration || Number.isNaN(audio.duration)) return;
+      const progress = (audio.currentTime / audio.duration) * 100;
+      seekBar.value = progress;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+      totalTimeEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => {
+      if (!songs.length) return;
+      currentIndex = (currentIndex + 1) % songs.length;
+      loadTrack();
+      audio.play();
+      playPauseBtn.textContent = '❚❚';
+    });
+
+    seekBar.addEventListener('input', () => {
+      if (!songs.length || !audio.duration) return;
+      audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+    });
+
+    updateStats();
+    renderPlaylist();
+  </script>
 </body>
 </html>
